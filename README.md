@@ -14,7 +14,7 @@ It has been extended to allow for the different fine-tuning methods and analyses
 
 ## Installation
 ```bash
-pip install git+https://github.com/alansbrownj/gpn_asb.git
+pip install git+https://github.com/seqcode/GPN_apicomplexan.git
 ```
 
 ## Quick start
