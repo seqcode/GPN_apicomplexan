@@ -10,6 +10,7 @@ It has been extended to allow for the different fine-tuning methods and analyses
   - [Training on your own data](#training-on-your-own-data)
   - [Pretraining on apicomplexan genomes (as in the paper)](#pretraining-on-apicomplexan-genomes-as-in-the-paper)
 - [TF classifier fine-tuning (sliced / frozen backbones)](#tf-classifier-fine-tuning-sliced--frozen-backbones)
+- [Pretrained models](#Pretrained-models)
 - [Citation](#citation)
 
 ## Installation
@@ -26,7 +27,8 @@ model = AutoModelForMaskedLM.from_pretrained("songlab/gpn-brassicales")
 # or
 model = AutoModelForMaskedLM.from_pretrained("songlab/gpn-msa-sapiens")
 # or a local checkpoint directory, e.g. an apicomplexan model trained as described below
-model = AutoModelForMaskedLM.from_pretrained("path/to/apicomplexa_pretrain/seed_12178")
+# Download the model.safetensors file and the accompanying configs a directory and point to it:
+model = AutoModelForMaskedLM.from_pretrained("path/to/apicomplexa_pretrain/Whole_Genome_455A_250k_steps")
 ```
 `import gpn.model` must come first: it registers the GPN/ConvNet architectures with `transformers`.
  
@@ -122,7 +124,7 @@ The script also supports:
 - `OUT`, `SEEDS` and `STEP_INC`: change the output root, the dataset seeds and the steps per stage;
 - `DRY_RUN=1`: print the commands without running them.
 
-The final model is `$OUT/seed_12178`. The paper's run used 2× NVIDIA A6000 GPUs.
+The final model is `$OUT/seed_12178`. The paper's run used 2× NVIDIA A6000 GPUs. This model is the "Whole Genome 455A 2M steps" model from the paper.
 
 ## TF classifier fine-tuning (sliced / frozen backbones)
 These scripts fine-tune binary peak classifiers (TF ChIP, ATAC, histone marks, ...) on top of a pretrained `ConvNet` backbone. The backbone can be "sliced" (only its first *N* conv layers used) and/or frozen. Extra packages needed on top of the install above: `pip install torch scikit-learn optuna plotly scipy matplotlib tensorboard`.
@@ -181,6 +183,13 @@ See its [README](workflow/tf_classifier/README.md) for setup. A dry run looks li
 ```bash
 snakemake -s /path/to/gpn_asb/workflow/tf_classifier/Snakefile --configfile config.yaml --use-conda -n
 ```
+
+## Pretrained models
+- DOI for “Whole Genome 455A 2M steps”: https://doi.org/10.5281/zenodo.24698065
+- DOI for “Whole Genome 455A 250k steps”: https://doi.org/10.5281/zenodo.24725256
+- DOI for "TSS Centered 51A 250k steps": https://doi.org/10.5281/zenodo.24725863
+- DOI for "Promoters+Exons 51A 250k steps": https://doi.org/10.5281/zenodo.24726025
+
 
 ## Citation
 [An apicomplexan-specific foundation model improves prediction of regulatory genomic signals in _Plasmodium falciparum_](https://doi.org/10.64898/2026.11.12.766050)
